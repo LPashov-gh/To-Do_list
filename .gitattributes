@@ -1,2 +1,44 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+tasks = []
+while True:
+        print("""_____________________________________
+         ---To-Do List:---
+      
+      1. View Tasks
+      2. Add Task
+      3. Remove Task
+      4. Exit
+_____________________________________""")
+
+        choice = input("Choose an option(1-4): ")
+        print("________________________________")
+################################
+        if choice == "1":
+            if tasks:
+                print("->Your tasks: ")
+                for i, task in enumerate(tasks, start = 1):
+                    print(f"{i}. {task}")
+            else:
+                print("->No tasks added yet. ")
+###############################
+        elif choice == "2":
+            task = input("->Enter the name of a task: ")
+            tasks.append(task)
+            print(f"->{task} has been added to the list")
+################################
+        elif choice == "3":
+            print("->Your tasks: ")
+            for i, task in enumerate(tasks, start = 1):
+                    print(f"{i}. {task}")
+            task_num = int(input("->Enter the number of the task you want to remove: "))
+            if 0 < task_num <= len(tasks):
+                removed_task = tasks.pop(task_num - 1)
+                print(f"->Task '{removed_task}' removed.")
+            else:
+                print("->Invalid task number. ")
+###############################
+        elif choice == "4":
+            print("Goodbye!")
+            break
+
+        else:
+            print("->Invalid option<-")
